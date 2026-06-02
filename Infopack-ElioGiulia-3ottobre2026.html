@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infopack Matrimonio - Elio & Giulia</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Montserrat:wght@200;300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            /* Palette colori estratta direttamente dall'invito */
+            --bg-canvas: #eae6dd;
+            --paper-color: #fdfbf7;
+            --text-sage: #4b5c43;        /* Verde scuro dei nomi */
+            --text-purple: #706b86;      /* Viola polveroso delle info/date */
+            --flower-yellow: #e4af3a;    /* Giallo dei fiori di campo */
+            --flower-magenta: #a0537d;   /* Magenta dei fiori di campo */
+            --text-dark: #333835;
+            --text-light: #616864;
+            --border-stitch: rgba(75, 92, 67, 0.25); /* Cucitura verde */
+            --divider-line: rgba(112, 107, 134, 0.15);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-canvas);
+            /* Effetto carta fatta a mano con flecks organici colorati sullo sfondo generale */
+            background-image: 
+                radial-gradient(rgba(75, 92, 67, 0.08) 1px, transparent 0),
+                radial-gradient(rgba(160, 83, 125, 0.06) 1px, transparent 0),
+                radial-gradient(rgba(228, 175, 58, 0.06) 1px, transparent 0);
+            background-size: 60px 60px, 85px 85px, 110px 110px;
+            background-position: 0 0, 15px 30px, 45px 10px;
+            color: var(--text-dark);
+            font-family: 'Montserrat', sans-serif;
+            font-size: 14px; /* Uniformato il baseline di lettura principale */
+            line-height: 1.6;
+            padding: 50px 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        /* Contenitore stile foglio tipografico di pregio */
+        .page-container {
+            width: 100%;
+            max-width: 820px;
+            background-color: var(--paper-color);
+            border: 1px solid rgba(75, 92, 67, 0.15);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.06);
+            border-radius: 2px;
+            padding: 70px 60px;
+            position: relative;
+            overflow: hidden;
+            /* Texture carta interna più delicata */
+            background-image: 
+                radial-gradient(rgba(75, 92, 67, 0.05) 1px, transparent 0),
+                radial-gradient(rgba(160, 83, 125, 0.04) 1px, transparent 0);
+            background-size: 100px 100px, 140px 140px;
+            background-position: 10px 10px, 50px 70px;
+        }
+
+        /* Delicata cornice cucita tratteggiata verde salvia (come nell'invito) */
+        .page-container::before {
+            content: "";
+            position: absolute;
+            top: 16px;
+            left: 16px;
+            right: 16px;
+            bottom: 16px;
+            border: 1px dashed var(--border-stitch);
+            pointer-events: none;
+            border-radius: 2px;
+            z-index: 1;
+        }
+
+        /* Immagine originale dei fiori sul lato destro con sfumatura morbida ai bordi */
+        .botanical-decor {
+            position: absolute;
+            right: 10px;
+            top: 35px;
+            width: 230px; /* Dimensione aumentata per maggiore visibilità */
+            height: auto;
+            max-height: 560px;
+            opacity: 0.98;
+            pointer-events: none;
+            z-index: 2;
+            object-fit: contain;
+            /* Maschera radiale per sfumare morbidamente i contorni dell'immagine */
+            -webkit-mask-image: radial-gradient(ellipse at 50% 50%, rgba(0,0,0,1) 40%, rgba(0,0,0,0) 95%);
+            mask-image: radial-gradient(ellipse at 50% 50%, rgba(0,0,0,1) 40%, rgba(0,0,0,0) 95%);
+        }
+
+        @media (max-width: 900px) {
+            .botanical-decor {
+                display: none; /* Nascondi su schermi piccoli per lasciare spazio al testo */
+            }
+        }
+
+        /* Intestazione principale coordinata con l'invito */
+        .header {
+            text-align: left;
+            max-width: 65%; /* Adattato per lasciare spazio alla decorazione più grande */
+            margin-bottom: 50px;
+            padding-bottom: 35px;
+            border-bottom: 1px dashed var(--divider-line);
+            position: relative;
+            z-index: 3;
+        }
+
+        .header h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 46px;
+            font-weight: 400;
+            color: var(--text-sage);
+            line-height: 1.15;
+            margin-bottom: 25px;
+            letter-spacing: -0.5px;
+        }
+
+        .header h1 span.ampersand {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 32px;
+            color: var(--text-sage);
+            display: inline-block;
+            margin: 0 4px;
+            font-weight: 300;
+        }
+
+        /* Griglia della data - stile invito */
+        .invite-date-grid {
+            display: flex;
+            gap: 30px;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 21px;
+            color: var(--text-purple);
+            margin-bottom: 30px;
+            border-left: 1px solid var(--divider-line);
+            padding-left: 20px;
+        }
+
+        .date-col {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .date-col .label {
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 300;
+            color: var(--text-light);
+            margin-bottom: 2px;
+        }
+
+        .header .intro-text {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 20px;
+            font-style: italic;
+            color: var(--text-light);
+            line-height: 1.5;
+            margin-top: 15px;
+        }
+
+        /* Sezioni */
+        .section-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 25px;
+            font-weight: 500;
+            color: var(--text-sage);
+            margin: 45px 0 25px 0;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border-bottom: 1px solid var(--divider-line);
+            padding-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            position: relative;
+            z-index: 3;
+        }
+
+        .section-title i {
+            font-size: 16px;
+            color: var(--text-purple);
+        }
+
+        /* Griglia a 2 colonne */
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 30px;
+            position: relative;
+            z-index: 3;
+        }
+
+        /* Struttura unificata delle schede (Cards) */
+        .card {
+            background-color: rgba(255, 255, 255, 0.4);
+            border: 1px dashed rgba(75, 92, 67, 0.15);
+            padding: 30px;
+            border-radius: 2px;
+            position: relative;
+        }
+
+        .card h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 23px;
+            color: var(--text-sage);
+            margin-bottom: 15px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .card p {
+            font-size: 14px;
+            color: var(--text-light);
+            font-weight: 300;
+            line-height: 1.6;
+            margin-bottom: 12px;
+        }
+
+        .card p:last-of-type {
+            margin-bottom: 0;
+        }
+
+        /* Liste informative */
+        .info-list {
+            list-style: none;
+        }
+
+        .info-list li {
+            position: relative;
+            padding-left: 25px;
+            margin-bottom: 12px;
+            color: var(--text-light);
+            font-size: 14px;
+            font-weight: 300;
+        }
+
+        .info-list li:last-child {
+            margin-bottom: 0;
+        }
+
+        .info-list li i {
+            position: absolute;
+            left: 0;
+            top: 4px;
+            color: var(--text-purple);
+            font-size: 13px;
+        }
+
+        .info-list li strong {
+            color: var(--text-dark);
+            font-weight: 500;
+        }
+
+        /* Pulsanti e link coordinati */
+        .link-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--text-purple);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 15px;
+            border-bottom: 1px dashed var(--text-purple);
+            padding-bottom: 2px;
+            transition: all 0.2s ease;
+        }
+
+        .link-btn:hover {
+            color: var(--text-sage);
+            border-bottom-color: var(--text-sage);
+        }
+
+        .btn-separator {
+            color: var(--divider-line);
+            margin: 0 6px;
+        }
+
+        /* Sezione Alloggi */
+        .accommodation-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+
+        .accommodation-item h4 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 20px;
+            color: var(--text-sage);
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .accommodation-item p {
+            font-size: 14px; /* Uniformato a 14px */
+            color: var(--text-light);
+            line-height: 1.6;
+            font-weight: 300;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            margin-top: 50px;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 25px;
+            font-style: italic;
+            color: var(--text-sage);
+            position: relative;
+            z-index: 3;
+        }
+
+        /* Controllo della stampa per garantire esattamente 2 pagine */
+        @media print {
+            body {
+                background-color: #ffffff;
+                padding: 0;
+                background-image: none;
+            }
+            .page-container {
+                box-shadow: none;
+                border: none;
+                padding: 20px;
+                max-width: 100%;
+                background-image: none;
+            }
+            .page-container::before {
+                border-color: rgba(0, 0, 0, 0.15);
+            }
+            .page-break {
+                page-break-before: always;
+                margin-top: 40px;
+            }
+            .botanical-decor {
+                opacity: 0.85; /* Sfumato leggermente in stampa per un'ottima resa */
+            }
+        }
+
+        /* Stile Responsive Mobile */
+        @media (max-width: 768px) {
+            .grid, .accommodation-grid {
+                grid-template-columns: 1fr;
+            }
+            .page-container {
+                padding: 40px 25px;
+            }
+            .header {
+                max-width: 100%;
+            }
+            .header h1 {
+                font-size: 38px;
+            }
+            .invite-date-grid {
+                flex-direction: column;
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="page-container">
+
+    <!-- COORDINA CON L'IMMAGINE REALE DEI FIORI DALL'INVITO (image_31d8ab.jpg nella stessa cartella) -->
+    <img class="botanical-decor" src="image_31d8ab.jpg" alt="Fiori di Campo - Giulia & Elio">
+
+    <!-- PAGINA 1 -->
+    
+    <!-- HEADER -->
+    <div class="header">
+        <div class="subtitle">Guida per gli ospiti</div>
+        <h1>Giulia Maculan<br><span class="ampersand">e</span><br>Elio Mondini</h1>
+        
+        <!-- Sezione data coordinata graficamente con l'invito -->
+        <div class="invite-date-grid">
+            <div class="date-col">
+                <span class="label">giorno</span>
+                <strong>Sabato 3 Ottobre 2026</strong>
+            </div>
+            <div class="date-col" style="border-left: 1px solid var(--divider-line); padding-left: 20px;">
+                <span class="label">ore</span>
+                <strong>11:30</strong>
+            </div>
+        </div>
+
+        <p class="intro-text">
+            "Benvenuti! Se siete qui è perché vorremmo condividere il giorno del nostro matrimonio con voi!"
+        </p>
+    </div>
+
+    <!-- PROGRAMMA -->
+    <div class="section-title">
+        <i class="fa-regular fa-calendar-days"></i> La Giornata
+    </div>
+    
+    <div class="grid">
+        <!-- Cerimonia -->
+        <div class="card">
+            <h3>La Cerimonia</h3>
+            <ul class="info-list">
+                <li>
+                    <i class="fa-regular fa-clock"></i>
+                    <strong>Ore 11:30</strong>
+                </li>
+                <li>
+                    <i class="fa-solid fa-church"></i>
+                    <strong>Chiesa di S. Maria Assunta</strong><br>Breganze (VI)
+                </li>
+                <li>
+                    <i class="fa-solid fa-square-p"></i>
+                    La chiesa si trova in centro. Potete trovare parcheggio nella piazza antistante o nelle vie limitrofe. In alternativa c'è un parcheggio grande a pochi passi dalla chiesa.
+                </li>
+            </ul>
+            <a href="https://maps.app.goo.gl/ubai3E6kBun9Gqim8" target="_blank" class="link-btn"><i class="fa-solid fa-map-location-dot"></i> Chiesa</a>          
+            <span class="btn-separator"> - </span>
+            <a href="https://maps.app.goo.gl/XdS2Jn4PQoZjhqVe9" target="_blank" class="link-btn"><i class="fa-solid fa-map-location-dot"></i> Parcheggio grande</a>
+        </div>
+
+        <!-- Ricevimento -->
+        <div class="card">
+            <h3>Pranzo & Festa</h3>
+            <ul class="info-list">
+                <li>
+                    <i class="fa-regular fa-clock"></i>
+                    <strong>A seguire</strong>
+                </li>
+                <li>
+                    <i class="fa-solid fa-building-columns"></i>
+                    <strong>Villa San Biagio</strong><br>
+                    Colceresa (VI)
+                </li>
+                <li>
+                    <i class="fa-solid fa-map-pin"></i>
+                    La Villa dista pochissimi minuti d'auto. Consigliamo l'accesso dall'ingresso dedicato.
+                </li>
+            </ul>
+            <a href="https://maps.app.goo.gl/6ARkrjtLKhu4ZuwZ6" target="_blank" class="link-btn"><i class="fa-solid fa-route"></i> Villa S. Biagio</a>
+            <span class="btn-separator"> - </span>
+            <a href="https://maps.app.goo.gl/wcuD3HDigEEfCFYQ6" target="_blank" class="link-btn"><i class="fa-solid fa-route"></i> Posizione ingresso</a>
+        </div>
+    </div>
+
+    <!-- RSVP -->
+    <div class="section-title">
+        <i class="fa-regular fa-envelope"></i> Conferma di Presenza
+    </div>
+    
+    <div class="card">
+        <h3>RSVP</h3>
+        <p>Vi chiediamo gentilmente di darci conferma della vostra presenza entro il <strong>22 Agosto</strong>.</p>
+        <p><i class="fa-solid fa-utensils" style="color: var(--text-purple); margin-right: 4px;"></i> Contestualmente, vi preghiamo di segnalarci intolleranze, allergie o particolari esigenze alimentari.</p>
+        <a href="https://tally.so/r/1ANBe1" target="_blank" class="link-btn"><i class="fa-solid fa-pen-to-square"></i> Compila il modulo di conferma qui</a>
+    </div>
+
+    <!-- INTERRUZIONE DI PAGINA PER STAMPA -->
+    <div class="page-break"></div>
+
+    <!-- PAGINA 2 -->
+
+    <!-- PERNOTTAMENTO -->
+    <div class="section-title">
+        <i class="fa-solid fa-bed"></i> Per chi vuole dormire fuori
+    </div>
+    
+    <div class="card" style="margin-bottom: 35px; background-color: rgba(255, 255, 255, 0.4);">
+        <div class="accommodation-grid">
+            <div class="accommodation-item" style="border-right: 1px solid var(--divider-line); padding-right: 20px;">
+                <h4>Villa S. Biagio</h4>
+                <p>
+                    La villa è dotata di alcune camere da letto, per la maggior parte doppie, al costo di 100-110€ a notte. Per altre esigenze vi suggeriamo di contattare direttamente la struttura e parlare con Stefano.
+                </p>
+                <p style="margin-top: 15px;">
+                    <strong>Numero villa S. Biagio </strong><br>
+                    <i class="fa-solid fa-phone" style="color: var(--text-sage); font-size: 12px; margin-right: 4px;"></i> 
+                    <a href="tel:0424411341" style="color: var(--text-purple); text-decoration: none; font-weight: 500; border-bottom: 1px dashed var(--text-purple);">0424 411341</a>
+                </p>
+            </div>
+            <div class="accommodation-item" style="padding-left: 10px;">
+                <h4>Alternative nei Dintorni</h4>
+                <p>
+                    In zona ci sono molte altre alternative, per tutti i gusti e tutte le tasche, sia B&B che appartamenti.  
+                </p>
+                <p style="margin-top: 15px;">
+                    Vi suggeriamo di verificare anche nelle cittadine vicine come <strong>Thiene, Marostica, Bassano del Grappa</strong> o <strong>Vicenza</strong>.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- REGALO -->
+    <div class="section-title">
+        <i class="fa-solid fa-gift"></i> E per i regali?
+    </div>
+    
+    <div class="card" style="background-color: rgba(255, 255, 255, 0.4);">
+        <h3>La vostra presenza è il regalo più bello che possiamo desiderare</h3>
+        <p>
+            Il matrimonio è un momento di festa e condivisione e la vostra presenza è l’unico regalo che vorremmo ricevere. Per questo vi chiediamo un dono speciale che non riguarda noi, ma voi: prendetevi del tempo, viaggiate con calma, godetevi un soggiorno rilassato e fate tutto ciò che vi serve per godervi questa giornata senza stress. Il tempo che trascorreremo insieme e i ricordi che creeremo sono più preziosi di qualunque altro regalo.
+        </p>
+        <div style="font-size: 14px; color: var(--text-light); border-top: 1px dashed var(--divider-line); padding-top: 15px; margin-top: 15px; font-weight: 300; line-height: 1.6;">
+            <i class="fa-regular fa-envelope" style="color: var(--text-sage); margin-right: 5px;"></i> Se desiderate comunque lasciarci un pensiero, una letterina o un messaggio speciale saranno un bellissimo ricordo. Se preferite contribuire al nostro viaggio di nozze, contattateci privatamente e vi invieremo l'IBAN.
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="footer">
+        Non vediamo l'ora di festeggiare con voi!
+    </div>
+
+</div>
+
+</body>
+</html>
